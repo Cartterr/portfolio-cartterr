@@ -906,26 +906,7 @@ type ExperienceMediaDefinition = {
 }
 
 const experienceDefinitions: readonly ExperienceMediaDefinition[] = [
-  // Order is the first impression: real hardware stills first, then the loops.
-  {
-    id: 'tek-roll-gripper',
-    storyId: 'tek',
-    width: 900,
-    height: 1600,
-    alt: 'Dobot CR5S robot arm lifting a row of paper rolls with a perforated gripper above a conveyor',
-    caption: 'Testing the CR5S packing cell. The gripper lifts a full row of rolls off the conveyor.',
-    source: 'Personal photo from Google Photos, 2026-09-10',
-    objectPosition: '50% 12%',
-  },
-  {
-    id: 'tek-rover-mixed-reality',
-    storyId: 'tek',
-    width: 1024,
-    height: 1024,
-    alt: 'Mixed reality view of a hand panel and a green virtual twin overlaid on a quadruped rover',
-    caption: 'Mixed reality prototype on Quest 3. A hand panel and a virtual twin drive the Rover X1.',
-    source: 'Headset capture from Google Photos, 2026-10-05',
-  },
+  // Order is the first impression: the clean loops and the headset view lead, the shop floor photos close the set.
   {
     id: 'tek-isaac-packing-sim',
     storyId: 'tek',
@@ -948,14 +929,13 @@ const experienceDefinitions: readonly ExperienceMediaDefinition[] = [
     video: { durationSeconds: 8 },
   },
   {
-    id: 'tek-cr5-arm',
+    id: 'tek-rover-mixed-reality',
     storyId: 'tek',
-    width: 480,
-    height: 600,
-    alt: 'White Dobot CR5 robot arm on a black bench next to a power supply and controller wiring',
-    caption: 'The Dobot CR5 on its bench, wired to its power supply and controller board.',
-    source: 'Own photo published in the TEK LinkedIn post, 2026-11; background softened to hide carton labels',
-    objectPosition: '50% 35%',
+    width: 1024,
+    height: 1024,
+    alt: 'Mixed reality view of a hand panel and a green virtual twin overlaid on a quadruped rover',
+    caption: 'Mixed reality prototype on Quest 3. A hand panel and a virtual twin drive the Rover X1.',
+    source: 'Headset capture from Google Photos, 2026-10-05',
   },
   {
     id: 'tek-rover-wide-camera',
@@ -978,6 +958,26 @@ const experienceDefinitions: readonly ExperienceMediaDefinition[] = [
     source: 'Edited from the Rover X1 demo recording, rover-demo/out/t_reading.mp4, 2026-11-25',
     objectPosition: '100% 50%',
     video: { durationSeconds: 8 },
+  },
+  {
+    id: 'tek-cr5-arm',
+    storyId: 'tek',
+    width: 480,
+    height: 600,
+    alt: 'White Dobot CR5 robot arm on a black bench next to a power supply and controller wiring',
+    caption: 'The Dobot CR5 on its bench, wired to its power supply and controller board.',
+    source: 'Own photo published in the TEK LinkedIn post, 2026-11; background softened to hide carton labels',
+    objectPosition: '50% 35%',
+  },
+  {
+    id: 'tek-roll-gripper',
+    storyId: 'tek',
+    width: 900,
+    height: 1600,
+    alt: 'Dobot CR5S robot arm lifting a row of paper rolls with a perforated gripper above a conveyor',
+    caption: 'Testing the CR5S packing cell. The gripper lifts a full row of rolls off the conveyor.',
+    source: 'Personal photo from Google Photos, 2026-09-10',
+    objectPosition: '50% 12%',
   },
   {
     id: 'dictuc-headsets-jenga',
