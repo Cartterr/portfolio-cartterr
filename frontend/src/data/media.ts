@@ -728,6 +728,56 @@ const siggraphMedia = legacyStory(
   'José Ernesto Carter Arriagada’s public LinkedIn posts about SIGGRAPH 2026 (Jul 2026)',
 )
 
+// SC26 Early Career Program photos, from José's own public LinkedIn posts (Nov 2026).
+const sc26Source = 'José Ernesto Carter Arriagada’s public LinkedIn posts about SC26 (Nov 2026)'
+const sc26Media = [
+  ...legacyStory(
+    'sc26',
+    'José Ernesto Carter Arriagada',
+    [
+      {
+        name: 'sc26-sign',
+        width: 1145,
+        height: 858,
+        alt: 'José Carter beside the SC26 Chicago hpc unites sign in the McCormick Place hall',
+        caption: 'SC26 in Chicago, attending with the Early Career Program.',
+        objectPosition: '35% 70%',
+      },
+    ],
+    sc26Source,
+  ),
+  ...legacyStory(
+    'sc26',
+    'Lillie Elliot, SC Photography',
+    [
+      {
+        name: 'sc26-cohort',
+        width: 1163,
+        height: 774,
+        alt: 'The SC26 Early Career Program cohort standing outside McCormick Place in Chicago',
+        caption: 'The SC26 Early Career Program cohort at McCormick Place. Photo by Lillie Elliot, SC Photography.',
+        objectPosition: '50% 75%',
+      },
+    ],
+    sc26Source,
+  ),
+  ...legacyStory(
+    'sc26',
+    'José Ernesto Carter Arriagada',
+    [
+      {
+        name: 'sc26-keynote',
+        width: 716,
+        height: 858,
+        alt: 'Audience in the SC26 main hall facing a wide screen with the SC26 hpc unites logo',
+        caption: 'The SC26 main hall before a plenary session.',
+        objectPosition: '50% 55%',
+      },
+    ],
+    sc26Source,
+  ),
+]
+
 export const legacyMedia: PortfolioImageMedia[] = [
   ...profileMedia,
   ...dilyMedia,
@@ -890,7 +940,7 @@ const experienceThumbnailAssets = import.meta.glob<string>('../assets/experience
 
 type ExperienceMediaDefinition = {
   id: string
-  storyId: 'tek' | 'dictuc'
+  storyId: 'tek' | 'tek-hero' | 'dictuc'
   width: number
   height: number
   alt: string
@@ -978,6 +1028,16 @@ const experienceDefinitions: readonly ExperienceMediaDefinition[] = [
     caption: 'Testing the CR5S packing cell. The gripper lifts a full row of rolls off the conveyor.',
     source: 'Personal photo from Google Photos, 2026-09-10',
     objectPosition: '50% 12%',
+  },
+  {
+    // Hero card only. Its own story keeps it out of the TEK gallery, which already has the loop.
+    id: 'tek-cr5s-sim-render',
+    storyId: 'tek-hero',
+    width: 800,
+    height: 1000,
+    alt: 'Isaac Sim render of a white Dobot CR5S robot arm on a black workbench beside a roll conveyor and cartons',
+    caption: 'Isaac Sim simulation of the Dobot CR5S packing cell built at TEK Chile.',
+    source: 'Isaac Sim render, isaac-cr5s-workcell/renders/RobotSide.png, 2026-09',
   },
   {
     id: 'dictuc-headsets-jenga',
@@ -1074,6 +1134,7 @@ export const experienceMedia: PortfolioMedia[] = experienceDefinitions.map((defi
 export const portfolioMedia: PortfolioMedia[] = [
   ...legacyMedia,
   ...siggraphMedia,
+  ...sc26Media,
   ...experienceMedia,
   ...visualMedia,
 ]

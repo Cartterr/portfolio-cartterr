@@ -9,7 +9,7 @@ import { useMagnetic, useRefreshRate, useSantiagoTime } from '../lib/hooks'
 
 const deck = [
   { id: 'profile1', place: 'KHIPU 2025', label: 'Latin American AI meeting' },
-  { id: 'tek-roll-gripper', place: 'TEK Chile', label: 'Robot packing cell' },
+  { id: 'tek-cr5s-sim-render', place: 'TEK Chile', label: 'CR5S cell in Isaac Sim' },
   { id: 'dictuc-headsets-jenga', place: 'DICTUC XR Lab', label: 'Three-headset study' },
   { id: 'nd1', place: 'Notre Dame', label: 'Autonomous drone fieldwork' },
   { id: 'tek-rover-mixed-reality', place: 'TEK Chile', label: 'Mixed-reality rover control' },

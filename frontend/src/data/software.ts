@@ -65,6 +65,20 @@ const softwareExperience = [
     mediaIds: mediaIdsFor('dictuc'),
   },
   {
+    id: 'sc26',
+    period: 'Nov 2026',
+    title: 'Early Career Program',
+    company: 'SC26 Supercomputing Conference, Chicago',
+    summary:
+      'Selected for the SC26 Early Career Program at McCormick Place in Chicago, the world’s largest supercomputing conference, run by the IEEE Computer Society and ACM.',
+    contribution:
+      'Joined the Early Career cohort with a mentor, and attended the Anima Anandkumar keynote on neural operators and the HPC Unites plenary, where Satoshi Matsuoka noted that most AI for science compute still goes to simulation.',
+    outcome:
+      'Studied a full robot learning pipeline at the Dell Technologies booth, from VR teleoperation to fine tuning NVIDIA GR00T and deploying on Jetson Thor, close to the robot cell work at DICTUC.',
+    technologies: ['HPC', 'Supercomputing', 'AI for Science', 'Robot Learning', 'Neural Operators'],
+    mediaIds: mediaIdsFor('sc26'),
+  },
+  {
     id: 'gridworks',
     period: '2026',
     title: 'Lead Engineer, Alerting Platform Migration',
@@ -364,10 +378,12 @@ const softwareCapabilities = [
   },
 ] satisfies CapabilityStory[]
 
-// People and places: the four milestones, SIGGRAPH and Treyarch, the Dily team, then the rest.
+// People and places: the four milestones, SC26, SIGGRAPH and Treyarch, the Dily team, then the rest.
 const profileMediaIds = mediaIdsFor('profile')
 const aboutMediaIds = [
   ...profileMediaIds.slice(0, 4),
+  'sc26-sign',
+  'sc26-cohort',
   'siggraph-sign',
   'treyarch-portrait',
   'dily1',

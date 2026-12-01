@@ -76,15 +76,17 @@ describe('SoftwarePage', () => {
     })
   })
 
-  it('tells the About story with every profile photo plus SIGGRAPH and the Dily team', () => {
+  it('tells the About story with every profile photo plus SC26, SIGGRAPH and the Dily team', () => {
     render(<SoftwarePage />)
 
     const about = document.getElementById('software-about')!
     const profileMedia = legacyMedia.filter(({ storyId }) => storyId === 'profile')
     expect(profileMedia).toHaveLength(13)
     const photos = [...about.querySelectorAll('img[data-about-photo]')]
-    expect(photos).toHaveLength(profileMedia.length + 4)
-    expect(photos.slice(4, 8).map((img) => img.getAttribute('alt'))).toEqual([
+    expect(photos).toHaveLength(profileMedia.length + 6)
+    expect(photos.slice(4, 10).map((img) => img.getAttribute('alt'))).toEqual([
+      getMedia('sc26-sign').alt,
+      getMedia('sc26-cohort').alt,
       getMedia('siggraph-sign').alt,
       getMedia('treyarch-portrait').alt,
       getMedia('dily1').alt,
@@ -98,12 +100,12 @@ describe('SoftwarePage', () => {
     }
   })
 
-  it('renders ten Experience stories as a compact timeline without galleries', () => {
+  it('renders eleven Experience stories as a compact timeline without galleries', () => {
     render(<SoftwarePage />)
 
     const experience = document.getElementById('software-experience')!
     const stories = within(experience).getAllByTestId('experience-story')
-    expect(stories).toHaveLength(10)
+    expect(stories).toHaveLength(11)
     // Organization logos are allowed; photo galleries are not.
     expect(experience.querySelectorAll('img:not(.jc-org-mark)')).toHaveLength(0)
     softwarePortfolio.experience.forEach((story, index) => {

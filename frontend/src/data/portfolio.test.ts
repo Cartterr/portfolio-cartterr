@@ -25,7 +25,7 @@ describe('dual portfolio content', () => {
       )
     }
 
-    expect(softwarePortfolio.experience).toHaveLength(10)
+    expect(softwarePortfolio.experience).toHaveLength(11)
     expect(softwarePortfolio.projects).toHaveLength(8)
     expect(softwarePortfolio.capabilities).toHaveLength(4)
     expect(visualPortfolio.experience).toHaveLength(9)
