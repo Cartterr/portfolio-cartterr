@@ -914,7 +914,8 @@ const experienceDefinitions: readonly ExperienceMediaDefinition[] = [
     alt: 'Rover X1 camera view of a control box on the floor, outlined in red while its alarm lamp is lit and in green once it shows all clear',
     caption: 'The Rover X1 reads a control box with its own camera. A red lamp means alarm and green means all clear.',
     source: 'Edited from the Rover X1 demo recording, rover-demo/out/t_reading.mp4, 2026-11-25',
-    video: { durationSeconds: 8, webm: true },
+    fit: 'contain',
+    video: { durationSeconds: 8 },
   },
   {
     id: 'tek-roll-gripper',
@@ -934,7 +935,7 @@ const experienceDefinitions: readonly ExperienceMediaDefinition[] = [
     alt: 'Wide angle camera view from the Rover X1 as it moves through the lab, with workbenches, shelves and a robot arm in the room',
     caption: 'The view from the rover wide angle camera as it moves through the lab.',
     source: 'Edited from the Rover X1 demo recording, rover-demo/out/t_wide_room.mp4, 2026-11-25',
-    video: { durationSeconds: 8, webm: true },
+    video: { durationSeconds: 8 },
   },
   {
     id: 'tek-isaac-packing-sim',
@@ -944,6 +945,7 @@ const experienceDefinitions: readonly ExperienceMediaDefinition[] = [
     alt: 'Top view of an Isaac Sim simulation where a CR5S robot arm places paper rolls into a carton next to a conveyor',
     caption: 'Isaac Sim simulation of the CR5S cell packing rolls into a carton, used to check grip cycles before the real arm runs them.',
     source: 'Isaac Sim capture, isaac-cr5s-workcell/reports/performance, 2026-09-07',
+    fit: 'contain',
     video: { durationSeconds: 7.2 },
   },
   {
