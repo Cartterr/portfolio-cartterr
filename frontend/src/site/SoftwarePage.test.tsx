@@ -17,7 +17,7 @@ const sectionIds = [
 ]
 
 const projectGalleryCounts = {
-  'tek-physical-ai': 6,
+  'tek-physical-ai': 7,
   'dictuc-xr-ar-research': 5,
   'gridworks-alerting-platform': 4,
   'notre-dame-drone-response': 9,
@@ -206,9 +206,9 @@ describe('SoftwarePage', () => {
     expect(viewer).toHaveAttribute('open')
     expect(viewer.querySelector('video')).not.toBeInTheDocument()
     const count = viewer.querySelector('.jc-lightbox__count')!
-    expect(count).toHaveTextContent('01 / 06')
+    expect(count).toHaveTextContent('01 / 07')
     await user.click(within(viewer).getByRole('button', { name: 'Next image', hidden: true }))
-    expect(count).toHaveTextContent('02 / 06')
+    expect(count).toHaveTextContent('02 / 07')
     expect(viewer.querySelector('img.jc-lightbox__image')).toBeInTheDocument()
     await user.click(within(viewer).getByRole('button', { name: 'Close image viewer', hidden: true }))
     expect(viewer).not.toHaveAttribute('open')

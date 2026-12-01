@@ -928,6 +928,16 @@ const experienceDefinitions: readonly ExperienceMediaDefinition[] = [
     objectPosition: '50% 12%',
   },
   {
+    id: 'tek-cr5-arm',
+    storyId: 'tek',
+    width: 480,
+    height: 600,
+    alt: 'White Dobot CR5 robot arm on a black bench next to a power supply and controller wiring',
+    caption: 'The Dobot CR5 on its bench, wired to its power supply and controller board.',
+    source: 'Own photo published in the TEK LinkedIn post, 2026-11; background softened to hide carton labels',
+    objectPosition: '50% 35%',
+  },
+  {
     id: 'tek-rover-wide-camera',
     storyId: 'tek',
     width: 1150,
