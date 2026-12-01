@@ -24,7 +24,7 @@ const softwareExperience = [
     title: 'Physical AI & Robotics Software Engineering Intern',
     company: 'TEK Chile',
     summary:
-      'Build perception, control, and simulation software for a Dobot CR5S roll-packing cell and a Dobot Rover X1 inspection robot.',
+      'Build perception, control, and simulation software across the Dobot robot arms TEK distributes in Chile, including a CR5S roll packing cell, and for a Dobot Rover X1 inspection robot.',
     contribution:
       'Built the cell control app (Raspberry Pi, tablet UI, TCP/IP and Modbus) where one plan drives both the 3D preview and the arm, an Isaac Sim twin of the workcell, YOLO26 roll counting and box-corner vision, and a browser controller and mixed-reality prototype for the rover.',
     outcome:
@@ -189,7 +189,7 @@ const softwareProjects = [
     period: 'Sep 2026 - Present',
     status: 'Ongoing',
     summary:
-      'Perception, control, and simulation software for a Dobot CR5S roll-packing cell and a Dobot Rover X1 that patrols and inspects the office.',
+      'Perception, control, and simulation software for the Dobot robot arms TEK distributes in Chile. The main builds are a CR5S roll packing cell and a Dobot Rover X1 that patrols and inspects the office.',
     problem:
       'A packing cell needed an operator-safe way to plan and run grip cycles, and a mobile robot needed to find status panels, read them, and raise alarms without hitting anything.',
     technicalChallenge:

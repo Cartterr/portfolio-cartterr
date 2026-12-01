@@ -60,7 +60,7 @@ const visualExperience = [
     title: 'Physical AI & Robotics Software Engineering Intern',
     company: 'TEK Chile',
     summary:
-      'Build perception and robot-control software for conveyor-based industrial automation cells.',
+      'Build perception and robot control software for the Dobot robot arms TEK distributes in Chile, used in conveyor automation cells.',
     contribution:
       'Develop real-time object detection and tracking, and program pick-and-place, motion planning, and collision avoidance on industrial robot arms.',
     outcome: 'Perception and robotics software integrated and tested on real manufacturing hardware.',
