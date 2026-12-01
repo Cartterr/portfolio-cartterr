@@ -1,17 +1,18 @@
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { getMedia } from '../../data/media'
-import type { PortfolioImageMedia, ProjectStory } from '../../data/types'
+import type { PortfolioImageMedia, PortfolioMedia, ProjectStory } from '../../data/types'
 import { CursorPreview } from '../fx/CursorPreview'
 import { useLightbox } from '../fx/lightboxContext'
+import { LoopVideo } from '../fx/LoopVideo'
 import { OrgText } from '../fx/OrgText'
 import { SectionLabel } from './SectionLabel'
 
 const FEATURED_COUNT = 2
 
+const mediaFor = (project: ProjectStory) => project.mediaIds.map(getMedia)
+
 const imagesFor = (project: ProjectStory) =>
-  project.mediaIds
-    .map(getMedia)
-    .filter((media): media is PortfolioImageMedia => media.kind === 'image')
+  mediaFor(project).filter((media): media is PortfolioImageMedia => media.kind === 'image')
 
 function ProjectFacts({ project }: { project: ProjectStory }) {
   return (
@@ -56,32 +57,39 @@ function ProjectFooter({ project }: { project: ProjectStory }) {
   )
 }
 
-/** The large viewer on a featured project: one image, its caption, and a row of thumbnails. */
-function Stage({ label, media }: { label: string; media: PortfolioImageMedia[] }) {
+/** The large viewer on a featured project: one image or loop, its caption, and a row of thumbnails. */
+function Stage({ label, media }: { label: string; media: PortfolioMedia[] }) {
   const [active, setActive] = useState(0)
   const openLightbox = useLightbox()
   const current = media[active]
   if (!current) return null
+  const fitStyle = { objectFit: current.fit, objectPosition: current.objectPosition }
 
   return (
     <div className="jc-stage" data-project-gallery>
       <button
-        aria-label={`Open image: ${current.alt}`}
+        aria-label={`Open ${current.kind === 'video' ? 'video' : 'image'}: ${current.alt}`}
         className="jc-stage__main"
-        onClick={(event) => openLightbox(media, active, event.currentTarget.querySelector('img'))}
+        onClick={(event) =>
+          openLightbox(media, active, event.currentTarget.querySelector<HTMLElement>('img, video'))
+        }
         type="button"
       >
-        <img
-          alt={current.alt}
-          data-fit={current.fit}
-          decoding="async"
-          height={current.height}
-          key={current.id}
-          loading="lazy"
-          src={current.src}
-          style={{ objectFit: current.fit, objectPosition: current.objectPosition }}
-          width={current.width}
-        />
+        {current.kind === 'video' ? (
+          <LoopVideo key={current.id} media={current} style={fitStyle} />
+        ) : (
+          <img
+            alt={current.alt}
+            data-fit={current.fit}
+            decoding="async"
+            height={current.height}
+            key={current.id}
+            loading="lazy"
+            src={current.src}
+            style={fitStyle}
+            width={current.width}
+          />
+        )}
         <span aria-hidden="true" className="jc-stage__zoom">
           View ↗
         </span>
@@ -94,8 +102,9 @@ function Stage({ label, media }: { label: string; media: PortfolioImageMedia[] }
           {media.map((item, index) => (
             <li key={item.id}>
               <button
-                aria-label={`Show image ${index + 1} of ${media.length}`}
+                aria-label={`Show ${item.kind === 'video' ? 'video' : 'image'} ${index + 1} of ${media.length}`}
                 aria-pressed={index === active}
+                data-kind={item.kind}
                 onClick={() => setActive(index)}
                 type="button"
               >
@@ -111,7 +120,7 @@ function Stage({ label, media }: { label: string; media: PortfolioImageMedia[] }
 
 function Feature({ index, project }: { index: number; project: ProjectStory }) {
   const titleId = `project-${project.id}-title`
-  const media = useMemo(() => imagesFor(project), [project])
+  const media = useMemo(() => mediaFor(project), [project])
 
   return (
     <article

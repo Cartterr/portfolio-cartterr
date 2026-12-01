@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { legacyMedia, portfolioMedia, visualMedia } from './media'
 
@@ -47,7 +47,7 @@ describe('portfolio media manifest', () => {
     expect(new Set(portfolioMedia.map(({ id }) => id)).size).toBe(portfolioMedia.length)
 
     for (const entry of portfolioMedia) {
-      expect(entry.kind).toBe('image')
+      expect(['image', 'video']).toContain(entry.kind)
       expect(entry.src).toBeTruthy()
       expect(entry.thumbnail).toBeTruthy()
       expect(entry.width).toBeGreaterThan(0)
@@ -112,6 +112,29 @@ describe('portfolio media manifest', () => {
     ).toBe(true)
     expect(flairReplacement?.src).toBe(flairIdentity?.src)
     expect(flairReplacement?.rights.clearance).toBe('privacy-safe-replacement')
+  })
+
+  it('serves the TEK loops from public/media with a poster and a small file size', () => {
+    const videos = portfolioMedia.filter((entry) => entry.kind === 'video')
+    expect(videos.map(({ id }) => id)).toEqual([
+      'tek-rover-lamp-reading',
+      'tek-rover-wide-camera',
+      'tek-isaac-packing-sim',
+      'tek-rover-lidar-twin',
+    ])
+
+    for (const video of videos) {
+      if (video.kind !== 'video') continue
+      expect(video.src).toBe(`/media/tek/${video.id}.mp4`)
+      expect(video.thumbnail).toBe(`/media/tek/${video.id}.jpg`)
+      expect(video.durationSeconds).toBeGreaterThanOrEqual(4)
+      expect(video.durationSeconds).toBeLessThanOrEqual(10)
+      for (const file of [video.src, video.thumbnail, video.webmSrc].filter(Boolean)) {
+        const path = `public${file}`
+        expect(existsSync(path)).toBe(true)
+        expect(statSync(path).size).toBeLessThan(4 * 1024 * 1024)
+      }
+    }
   })
 
   it('keeps superseded private dashboard originals out of the repository checkout', () => {

@@ -898,47 +898,72 @@ type ExperienceMediaDefinition = {
   source: string
   fit?: MediaFit
   objectPosition?: string
+  /**
+   * A muted loop served from public/media/<storyId>/<id>.mp4 (and .webm when `webm` is set),
+   * with <id>.jpg as its poster. Kept out of the JS bundle and fetched only near the viewport.
+   */
+  video?: { durationSeconds: number; webm?: boolean }
 }
 
 const experienceDefinitions: readonly ExperienceMediaDefinition[] = [
+  {
+    id: 'tek-rover-lamp-reading',
+    storyId: 'tek',
+    width: 992,
+    height: 802,
+    alt: 'Rover X1 camera view of a control box on the floor, outlined in red while its alarm lamp is lit and in green once it shows all clear',
+    caption: 'The Rover X1 reads a control box with its own camera. A red lamp means alarm and green means all clear.',
+    source: 'Edited from the Rover X1 demo recording, rover-demo/out/t_reading.mp4, 2026-11-25',
+    video: { durationSeconds: 8, webm: true },
+  },
   {
     id: 'tek-roll-gripper',
     storyId: 'tek',
     width: 900,
     height: 1600,
     alt: 'Dobot CR5S robot arm lifting a row of paper rolls with a perforated gripper above a conveyor',
-    caption: 'Testing the CR5S packing cell: the gripper picks a full row of rolls off the conveyor.',
+    caption: 'Testing the CR5S packing cell. The gripper lifts a full row of rolls off the conveyor.',
     source: 'Personal photo from Google Photos, 2026-09-10',
     objectPosition: '50% 12%',
   },
   {
-    id: 'tek-isaac-workcell',
+    id: 'tek-rover-wide-camera',
+    storyId: 'tek',
+    width: 1150,
+    height: 718,
+    alt: 'Wide angle camera view from the Rover X1 as it moves through the lab, with workbenches, shelves and a robot arm in the room',
+    caption: 'The view from the rover wide angle camera as it moves through the lab.',
+    source: 'Edited from the Rover X1 demo recording, rover-demo/out/t_wide_room.mp4, 2026-11-25',
+    video: { durationSeconds: 8, webm: true },
+  },
+  {
+    id: 'tek-isaac-packing-sim',
     storyId: 'tek',
     width: 1280,
     height: 800,
-    alt: 'Isaac Sim render of a robot arm workcell with two cartons and rows of paper rolls',
-    caption: 'Isaac Sim workcell for the CR5S: cartons, rolls and grip cycles rehearsed in simulation.',
-    source: 'Render from isaac-cr5s-workcell',
-    fit: 'contain',
-  },
-  {
-    id: 'tek-rover-vision',
-    storyId: 'tek',
-    width: 1500,
-    height: 940,
-    alt: 'Browser controller showing a robot camera feed with labelled object detections and a stop button',
-    caption: 'Rover X1 controller: live YOLO detections on the robot camera, with server-side safety and a 0.48 s stop.',
-    source: 'Screenshot from rover-x1-vision',
-    fit: 'contain',
+    alt: 'Top view of an Isaac Sim simulation where a CR5S robot arm places paper rolls into a carton next to a conveyor',
+    caption: 'Isaac Sim simulation of the CR5S cell packing rolls into a carton, used to check grip cycles before the real arm runs them.',
+    source: 'Isaac Sim capture, isaac-cr5s-workcell/reports/performance, 2026-09-07',
+    video: { durationSeconds: 7.2 },
   },
   {
     id: 'tek-rover-mixed-reality',
     storyId: 'tek',
     width: 1024,
     height: 1024,
-    alt: 'Mixed-reality view of a hand panel and a green virtual twin overlaid on a quadruped rover',
-    caption: 'Mixed-reality prototype on Quest 3: a hand panel and a virtual twin to drive the Rover X1.',
+    alt: 'Mixed reality view of a hand panel and a green virtual twin overlaid on a quadruped rover',
+    caption: 'Mixed reality prototype on Quest 3. A hand panel and a virtual twin drive the Rover X1.',
     source: 'Headset capture from Google Photos, 2026-10-05',
+  },
+  {
+    id: 'tek-rover-lidar-twin',
+    storyId: 'tek',
+    width: 1098,
+    height: 686,
+    alt: '3D model of the Rover X1 walking through a white point cloud of the room drawn from its sensors',
+    caption: 'The rover 3D twin, with the room around it drawn as a point cloud from the robot sensors.',
+    source: 'Edited from the Rover X1 demo recording, rover-demo/out/t_twin_walk.mp4, 2026-11-25',
+    video: { durationSeconds: 8 },
   },
   {
     id: 'dictuc-headsets-jenga',
@@ -992,13 +1017,9 @@ const experienceDefinitions: readonly ExperienceMediaDefinition[] = [
   },
 ]
 
-export const experienceMedia: PortfolioImageMedia[] = experienceDefinitions.map((definition) => {
-  const path = `../assets/experience/${definition.id}.jpg`
-  return {
+export const experienceMedia: PortfolioMedia[] = experienceDefinitions.map((definition) => {
+  const shared = {
     id: definition.id,
-    kind: 'image',
-    src: readAsset(experienceMainAssets, path),
-    thumbnail: readAsset(experienceThumbnailAssets, path),
     width: definition.width,
     height: definition.height,
     alt: definition.alt,
@@ -1012,6 +1033,27 @@ export const experienceMedia: PortfolioImageMedia[] = experienceDefinitions.map(
     },
     publication: 'approved',
     storyId: definition.storyId,
+  } as const
+
+  if (definition.video) {
+    const base = `/media/${definition.storyId}/${definition.id}`
+    return {
+      ...shared,
+      kind: 'video',
+      src: `${base}.mp4`,
+      webmSrc: definition.video.webm ? `${base}.webm` : undefined,
+      thumbnail: `${base}.jpg`,
+      mimeType: 'video/mp4',
+      durationSeconds: definition.video.durationSeconds,
+    }
+  }
+
+  const path = `../assets/experience/${definition.id}.jpg`
+  return {
+    ...shared,
+    kind: 'image',
+    src: readAsset(experienceMainAssets, path),
+    thumbnail: readAsset(experienceThumbnailAssets, path),
   }
 })
 

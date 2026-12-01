@@ -17,7 +17,7 @@ const sectionIds = [
 ]
 
 const projectGalleryCounts = {
-  'tek-physical-ai': 4,
+  'tek-physical-ai': 6,
   'dictuc-xr-ar-research': 5,
   'gridworks-alerting-platform': 4,
   'notre-dame-drone-response': 9,
@@ -189,22 +189,53 @@ describe('SoftwarePage', () => {
     })
   })
 
-  it('shows a photo in the viewer and steps through its set', async () => {
+  it('shows a muted loop and photos in the viewer and steps through its set', async () => {
     const user = userEvent.setup()
     render(<SoftwarePage />)
 
     const featured = softwarePortfolio.projects[0]
     const chapter = document.getElementById(`project-${featured.id}`)!
-    await user.click(within(chapter).getByRole('button', { name: /^open image:/i }))
+    // The test setup asks for reduced motion, so the loop shows only its poster frame.
+    expect(chapter.querySelector('.jc-stage__main video')).not.toBeInTheDocument()
+    const poster = chapter.querySelector('.jc-stage__main img')!
+    expect(poster).toHaveAttribute('src', '/media/tek/tek-rover-lamp-reading.jpg')
+    expect(poster).toHaveAccessibleName(/control box/i)
+    await user.click(within(chapter).getByRole('button', { name: /^open video:/i }))
 
     const viewer = document.querySelector<HTMLDialogElement>('dialog.jc-lightbox')!
     expect(viewer).toHaveAttribute('open')
+    expect(viewer.querySelector('video')).not.toBeInTheDocument()
     const count = viewer.querySelector('.jc-lightbox__count')!
-    expect(count).toHaveTextContent('01 / 04')
+    expect(count).toHaveTextContent('01 / 06')
     await user.click(within(viewer).getByRole('button', { name: 'Next image', hidden: true }))
-    expect(count).toHaveTextContent('02 / 04')
+    expect(count).toHaveTextContent('02 / 06')
+    expect(viewer.querySelector('img.jc-lightbox__image')).toBeInTheDocument()
     await user.click(within(viewer).getByRole('button', { name: 'Close image viewer', hidden: true }))
     expect(viewer).not.toHaveAttribute('open')
+  })
+
+  it('plays featured loops muted and inline, loading nothing until they near the viewport', () => {
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query: string) =>
+        ({
+          matches: false,
+          media: query,
+          addEventListener() {},
+          removeEventListener() {},
+        }) as unknown as MediaQueryList,
+    )
+    render(<SoftwarePage />)
+
+    const chapter = document.getElementById(`project-${softwarePortfolio.projects[0].id}`)!
+    const video = chapter.querySelector<HTMLVideoElement>('.jc-stage__main video')!
+    expect(video).toHaveAttribute('poster', '/media/tek/tek-rover-lamp-reading.jpg')
+    expect(video).toHaveAttribute('preload', 'none')
+    expect(video).toHaveAttribute('autoplay')
+    expect(video).toHaveAttribute('loop')
+    expect(video).toHaveAttribute('playsinline')
+    expect(video.muted).toBe(true)
+    expect(video).toHaveAccessibleName(/control box/i)
+    expect(video.querySelector('source')).not.toBeInTheDocument()
   })
 
   it('includes résumé, email, social, and form paths', () => {

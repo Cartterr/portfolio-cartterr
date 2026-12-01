@@ -1,8 +1,8 @@
 import { createContext, useContext } from 'react'
-import type { PortfolioImageMedia } from '../../data/types'
+import type { PortfolioMedia } from '../../data/types'
 
 export type OpenLightbox = (
-  items: PortfolioImageMedia[],
+  items: PortfolioMedia[],
   index: number,
   source?: HTMLElement | null,
 ) => void

@@ -7,11 +7,12 @@ import {
   useState,
 } from 'react'
 import { flushSync } from 'react-dom'
-import type { PortfolioImageMedia } from '../../data/types'
+import type { PortfolioMedia } from '../../data/types'
 import { canAnimate } from '../lib/env'
 import { LightboxContext, type OpenLightbox } from './lightboxContext'
+import { LoopVideo } from './LoopVideo'
 
-type LightboxState = { items: PortfolioImageMedia[]; index: number } | null
+type LightboxState = { items: PortfolioMedia[]; index: number } | null
 
 type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => void) => { finished: Promise<void> }
@@ -106,15 +107,19 @@ export function LightboxProvider({ children }: PropsWithChildren) {
       >
         {media && state ? (
           <figure className="jc-lightbox__figure">
-            <img
-              alt={media.alt}
-              className="jc-lightbox__image"
-              decoding="async"
-              height={media.height}
-              key={media.id}
-              src={media.src}
-              width={media.width}
-            />
+            {media.kind === 'video' ? (
+              <LoopVideo className="jc-lightbox__image" key={media.id} media={media} />
+            ) : (
+              <img
+                alt={media.alt}
+                className="jc-lightbox__image"
+                decoding="async"
+                height={media.height}
+                key={media.id}
+                src={media.src}
+                width={media.width}
+              />
+            )}
             <figcaption className="jc-lightbox__bar">
               <p className="jc-lightbox__caption">{media.caption}</p>
               <div className="jc-lightbox__controls">

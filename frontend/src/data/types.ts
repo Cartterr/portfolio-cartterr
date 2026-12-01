@@ -52,6 +52,8 @@ export type PortfolioVideoMedia = PortfolioMediaBase & {
   kind: 'video'
   mimeType: 'video/mp4' | 'video/webm'
   durationSeconds: number
+  /** A smaller WebM rendition, offered before `src` when it exists. */
+  webmSrc?: string
 }
 
 export type PortfolioMedia = PortfolioImageMedia | PortfolioVideoMedia
