@@ -195,26 +195,29 @@ describe('SoftwarePage', () => {
 
     const featured = softwarePortfolio.projects[0]
     const chapter = document.getElementById(`project-${featured.id}`)!
-    // The test setup asks for reduced motion, so the loop shows only its poster frame.
+    // The gallery opens on a real hardware photo.
+    expect(chapter.querySelector('.jc-stage__main img')).toHaveAccessibleName(/gripper/i)
+    // The test setup asks for reduced motion, so a loop shows only its poster frame.
+    await user.click(within(chapter).getByRole('button', { name: 'Show video 3 of 7' }))
     expect(chapter.querySelector('.jc-stage__main video')).not.toBeInTheDocument()
     const poster = chapter.querySelector('.jc-stage__main img')!
-    expect(poster).toHaveAttribute('src', '/media/tek/tek-rover-lamp-reading.jpg')
-    expect(poster).toHaveAccessibleName(/control box/i)
+    expect(poster).toHaveAttribute('src', '/media/tek/tek-isaac-packing-sim.jpg')
+    expect(poster).toHaveAccessibleName(/isaac sim/i)
     await user.click(within(chapter).getByRole('button', { name: /^open video:/i }))
 
     const viewer = document.querySelector<HTMLDialogElement>('dialog.jc-lightbox')!
     expect(viewer).toHaveAttribute('open')
     expect(viewer.querySelector('video')).not.toBeInTheDocument()
     const count = viewer.querySelector('.jc-lightbox__count')!
-    expect(count).toHaveTextContent('01 / 07')
+    expect(count).toHaveTextContent('03 / 07')
     await user.click(within(viewer).getByRole('button', { name: 'Next image', hidden: true }))
-    expect(count).toHaveTextContent('02 / 07')
-    expect(viewer.querySelector('img.jc-lightbox__image')).toBeInTheDocument()
+    expect(count).toHaveTextContent('04 / 07')
     await user.click(within(viewer).getByRole('button', { name: 'Close image viewer', hidden: true }))
     expect(viewer).not.toHaveAttribute('open')
   })
 
-  it('plays featured loops muted and inline, loading nothing until they near the viewport', () => {
+  it('plays featured loops muted and inline, loading nothing until they near the viewport', async () => {
+    const user = userEvent.setup()
     vi.spyOn(window, 'matchMedia').mockImplementation(
       (query: string) =>
         ({
@@ -227,6 +230,7 @@ describe('SoftwarePage', () => {
     render(<SoftwarePage />)
 
     const chapter = document.getElementById(`project-${softwarePortfolio.projects[0].id}`)!
+    await user.click(within(chapter).getByRole('button', { name: 'Show video 7 of 7' }))
     const video = chapter.querySelector<HTMLVideoElement>('.jc-stage__main video')!
     expect(video).toHaveAttribute('poster', '/media/tek/tek-rover-lamp-reading.jpg')
     expect(video).toHaveAttribute('preload', 'none')

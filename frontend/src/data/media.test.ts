@@ -117,10 +117,10 @@ describe('portfolio media manifest', () => {
   it('serves the TEK loops from public/media with a poster and a small file size', () => {
     const videos = portfolioMedia.filter((entry) => entry.kind === 'video')
     expect(videos.map(({ id }) => id)).toEqual([
-      'tek-rover-lamp-reading',
-      'tek-rover-wide-camera',
       'tek-isaac-packing-sim',
       'tek-rover-lidar-twin',
+      'tek-rover-wide-camera',
+      'tek-rover-lamp-reading',
     ])
 
     for (const video of videos) {
